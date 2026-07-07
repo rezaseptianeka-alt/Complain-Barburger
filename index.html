@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formulir Komplain Pelanggan</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: #f4f6f9;
+            color: #333;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #2c3e50;
+        }
+
+        .info-channels {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .info-box {
+            background: #f8f9fa;
+            border-left: 4px solid #3498db;
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .info-box h4 {
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: #eceff1;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            color: #4b5563;
+        }
+
+        input[type="text"], 
+        input[type="date"], 
+        select, 
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 15px;
+            transition: border-color 0.2s;
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            background: #f8f9fa;
+            border: 1px dashed #d1d5db;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #3498db;
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 14px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn-submit:hover {
+            background-color: #0056b3;
+        }
+
+        .btn-submit:disabled {
+            background-color: #a0aec0;
+            cursor: not-allowed;
+        }
+
+        @media (max-width: 480px) {
+            .info-channels {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Formulir Komplain Barburger by Barapi</h2>
+
+    <div class="info-channels">
+        <div class="info-box">
+            <h4>Waktu Operasional</h4>
+            <p>Setiap Hari: 10.00 - 22.00 WIB</p>
+        </div>
+        <div class="info-box" style="border-left-color: #2ac37d;">
+            <h4>Komitmen Kami</h4>
+            <p>Respon cepat dalam 1x24 jam kerja.</p>
+        </div>
+    </div>
+
+    <hr>
+
+    <form id="complaintForm" onsubmit="prosesFormulir(event)">
+        <div class="form-group">
+            <label for="tanggal">Tanggal Kejadian *</label>
+            <input type="date" id="tanggal" required>
+        </div>
+
+        <div class="form-group">
+            <label for="nama">Nama Lengkap *</label>
+            <input type="text" id="nama" required placeholder="Masukkan nama Anda">
+        </div>
+
+        <div class="form-group">
+            <label for="nomorHp">Nomor Yang Bisa dihubungi *</label>
+            <input type="text" id="nomorHp" required placeholder="Contoh: 0856....">
+        </div>
+
+        <div class="form-group">
+            <label for="kategori">Kategori Kendala *</label>
+            <select id="kategori" required>
+                <option value="">-- Pilih Kategori --</option>
+                <option value="Pelayanan Pelanggan">Pelayanan / Staf</option>
+                <option value="Kualitas Produk">Kualitas Produk / Makanan</option>
+                <option value="Fasilitas/Tempat">Fasilitas / Tempat</option>
+                <option value="Lainnya">Lainnya</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="outlet">Pilih Outlet *</label>
+            <select id="outlet" required>
+                <option value="">-- Pilih Outlet --</option>
+                <option value="Bendungan Hilir">Barburger by Barapi - Bendungan Hilir</option>
+                <option value="Binus">Barburger by Barapi - Binus</option>
+                <option value="Ceger Jurangmangu">Barburger by Barapi - Ceger Jurangmangu</option>
+                <option value="Ciracas">Barburger by Barapi - Ciracas</option>
+                <option value="Kreo Lounge">Barburger by Barapi - Kreo Lounge</option>
+                <option value="Lippo Mall Puri">Barburger by Barapi - Lippo Mall Puri</option>
+                <option value="Lokasari">Barburger by Barapi - Lokasari</option>
+                <option value="Meruya Ilir">Barburger by Barapi - Meruya Ilir</option>
+                <option value="Pademangan">Barburger by Barapi - Pademangan</option>
+                <option value="Pejaten Barat">Barburger by Barapi - Pejaten Barat</option>
+                <option value="Rawa Belong">Barburger by Barapi - Rawa Belong</option>
+                <option value="Tebet">Barburger by Barapi - Tebet</option>
+                <option value="Tegal Parang">Barburger by Barapi - Tegal Parang</option>
+                <option value="Tomang">Barburger by Barapi - Tomang</option>
+                <option value="Setiabudi">Barburger by Barapi - Setiabudi</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="pesan">Detail Komplain *</label>
+            <textarea id="pesan" required placeholder="Ceritakan detail kendala yang Anda alami..."></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="foto1">Unggah Foto Bukti 1 (Max 2MB)</label>
+            <input type="file" id="foto1" accept="image/*">
+        </div>
+
+        <div class="form-group">
+            <label for="foto2">Unggah Foto Bukti 2 jika ada (Max 2MB)</label>
+            <input type="file" id="foto2" accept="image/*">
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-submit">
+            Kirim Komplain
+        </button>
+    </form>
+</div>
+
+<script>
+    const URL_APPS_SCRIPT = "https://script.google.com/macros/s/AKfycbwc8aHCtAUOrQDTVpkhEl0w95nip4ZR_fTjff0NHhdRdGR6Ak7yGV6YZVyD4P-Ep4qd/exec"; 
+    const NOMOR_WHATSAPP = "6285691916786"; 
+
+    function prosesFormulir(event) {
+        event.preventDefault();
+        
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.innerText = "Memproses & Menyimpan...";
+
+        const tanggal = document.getElementById('tanggal').value;
+        const nama = document.getElementById('nama').value;
+        const nomorHp = document.getElementById('nomorHp').value;
+        const kategori = document.getElementById('kategori').value;
+        const outlet = document.getElementById('outlet').value;
+        const pesan = document.getElementById('pesan').value;
+        
+        const file1 = document.getElementById('foto1').files[0];
+        const file2 = document.getElementById('foto2').files[0];
+
+        if ((file1 && file1.size > 2*1024*1024) || (file2 && file2.size > 2*1024*1024)) {
+            alert("Salah satu file foto terlalu besar! Maksimal ukuran adalah 2MB.");
+            btn.disabled = false;
+            btn.innerText = "Kirim Komplain";
+            return;
+        }
+
+        const konversiFile = (file) => {
+            return new Promise((resolve) => {
+                if (!file) return resolve({ data: "", name: "", type: "" });
+                const reader = new FileReader();
+                reader.onload = (e) => resolve({ data: e.target.result, name: file.name, type: file.type });
+                reader.readAsDataURL(file);
+            });
+        };
+
+        Promise.all([konversiFile(file1), konversiFile(file2)]).then(([res1, res2]) => {
+            kirimDataServer(tanggal, nama, nomorHp, kategori, outlet, pesan, res1, res2);
+        });
+    }
+
+    function kirimDataServer(tanggal, nama, nomorHp, kategori, outlet, pesan, foto1, foto2) {
+        const formData = new URLSearchParams();
+        formData.append("tanggal", tanggal);
+        formData.append("nama", nama);
+        formData.append("nomorHp", nomorHp);
+        formData.append("kategori", kategori);
+        formData.append("outlet", outlet);
+        formData.append("pesan", pesan);
+        
+        formData.append("fotoData1", foto1.data);
+        formData.append("fotoNama1", foto1.name);
+        formData.append("fotoType1", foto1.type);
+        
+        formData.append("fotoData2", foto2.data);
+        formData.append("fotoNama2", foto2.name);
+        formData.append("fotoType2", foto2.type);
+
+        fetch(URL_APPS_SCRIPT, {
+            method: "POST",
+            body: formData
+        })
+        .then(response => response.json())
+        .then(result => {
+            const btn = document.getElementById('submitBtn');
+
+            if (result.status === "success") {
+                const teksPesan = `*KOMPLAIN BARU (BARBURGER BY BARAPI)*%0A%0A` +
+                                  `*Tanggal Kejadian:* ${tanggal}%0A` +
+                                  `*Nama Pelanggan:* ${nama}%0A` +
+                                  `*No. Handphone:* ${nomorHp}%0A` +
+                                  `*Kategori Kendala:* ${kategori}%0A` +
+                                  `*Outlet:* Barburger - ${outlet}%0A%0A` +
+                                  `*Isi Detail Komplain:*%0A${pesan}%0A%0A` +
+                                  `*Link Foto Bukti 1:*%0A${result.fileUrl1}%0A` +
+                                  `*Link Foto Bukti 2:*%0A${result.fileUrl2}`;
+
+                const urlWhatsApp = `https://api.whatsapp.com/send?phone=${NOMOR_WHATSAPP}&text=${teksPesan}`;
+                
+                // --- TRIK PEMBUNGKUS LINK MURNI ---
+                // Membuat elemen link bayangan secara instan lalu otomatis memicu klik asli
+                const linkBayangan = document.createElement('a');
+                linkBayangan.href = urlWhatsApp;
+                linkBayangan.target = '_blank';
+                linkBayangan.rel = 'noopener noreferrer';
+                document.body.appendChild(linkBayangan);
+                
+                // Jalankan klik & langsung hapus element-nya lagi
+                linkBayangan.click();
+                document.body.removeChild(linkBayangan);
+
+                // Reset form
+                document.getElementById('complaintForm').reset();
+                btn.innerText = "Kirim Komplain";
+                btn.disabled = false;
+                
+            } else {
+                btn.disabled = false;
+                btn.innerText = "Kirim Komplain";
+                alert("Gagal menyimpan data: " + result.message);
+            }
+        })
+        .catch(error => {
+            document.getElementById('submitBtn').disabled = false;
+            document.getElementById('submitBtn').innerText = "Kirim Komplain";
+            alert("Terjadi kesalahan sistem: " + error);
+        });
+    }
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
