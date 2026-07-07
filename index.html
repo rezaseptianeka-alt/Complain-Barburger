@@ -299,6 +299,7 @@
             const btn = document.getElementById('submitBtn');
 
             if (result.status === "success") {
+                // Menyusun Format Teks Pesan WhatsApp
                 const teksPesan = `*KOMPLAIN BARU (BARBURGER BY BARAPI)*%0A%0A` +
                                   `*Tanggal Kejadian:* ${tanggal}%0A` +
                                   `*Nama Pelanggan:* ${nama}%0A` +
@@ -311,22 +312,13 @@
 
                 const urlWhatsApp = `https://api.whatsapp.com/send?phone=${NOMOR_WHATSAPP}&text=${teksPesan}`;
                 
-                // --- TRIK PEMBUNGKUS LINK MURNI ---
-                // Membuat elemen link bayangan secara instan lalu otomatis memicu klik asli
-                const linkBayangan = document.createElement('a');
-                linkBayangan.href = urlWhatsApp;
-                linkBayangan.target = '_blank';
-                linkBayangan.rel = 'noopener noreferrer';
-                document.body.appendChild(linkBayangan);
-                
-                // Jalankan klik & langsung hapus element-nya lagi
-                linkBayangan.click();
-                document.body.removeChild(linkBayangan);
-
-                // Reset form
+                // Reset form & kembalikan tombol ke desain awal
                 document.getElementById('complaintForm').reset();
                 btn.innerText = "Kirim Komplain";
                 btn.disabled = false;
+
+                // LANGSUNG PINDAH HALAMAN MURNI (ANTI BLOKIR POP-UP BROWSER)
+                window.location.href = urlWhatsApp;
                 
             } else {
                 btn.disabled = false;
